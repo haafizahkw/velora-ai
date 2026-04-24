@@ -17,15 +17,15 @@ import { AuthDialogProvider } from "@/components/auth/auth-dialog-provider";
 
 // Page-specific metadata that extends the base metadata from layout.tsx
 export const metadata: Metadata = {
-  title: "ResumeLM - AI Resume Builder for Tech Jobs",
+  title: "Velora AI - AI Resume Builder for Tech Jobs",
   description: "Create ATS-optimized tech resumes in under 10 minutes. 3x your interview chances with AI-powered resume tailoring.",
   openGraph: {
-    title: "ResumeLM - AI Resume Builder for Tech Jobs",
+    title: "Velora AI - AI Resume Builder for Tech Jobs",
     description: "Create ATS-optimized tech resumes in under 10 minutes. 3x your interview chances with AI-powered resume tailoring.",
     url: "https://resumelm.com",
   },
   twitter: {
-    title: "ResumeLM - AI Resume Builder for Tech Jobs",
+    title: "Velora AI - AI Resume Builder for Tech Jobs",
     description: "Create ATS-optimized tech resumes in under 10 minutes. 3x your interview chances with AI-powered resume tailoring.",
   },
 };

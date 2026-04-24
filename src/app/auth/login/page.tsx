@@ -18,12 +18,12 @@ import { AuthDialogProvider } from "@/components/auth/auth-dialog-provider";
 // import { WaitlistSection } from "@/components/waitlist/waitlist-section";
 
 export const metadata: Metadata = {
-  title: "Login | ResumeLM - AI-Powered Resume Builder",
-  description: "Create tailored, ATS-optimized resumes powered by AI. ResumeLM helps you land your dream tech job with personalized resume optimization.",
+  title: "Login | Velora AI - AI-Powered Resume Builder",
+  description: "Create tailored, ATS-optimized resumes powered by AI. Velora AI helps you land your dream tech job with personalized resume optimization.",
   keywords: ["resume builder", "AI resume", "ATS optimization", "tech jobs", "career tools", "job application"],
-  authors: [{ name: "ResumeLM" }],
+  authors: [{ name: "Velora AI" }],
   openGraph: {
-    title: "ResumeLM - AI-Powered Resume Builder",
+    title: "Velora AI - AI-Powered Resume Builder",
     description: "Create tailored, ATS-optimized resumes powered by AI. Land your dream tech job with personalized resume optimization.",
     url: "https://resumelm.com//",
     siteName: "ResumeLM",
