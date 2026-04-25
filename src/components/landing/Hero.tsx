@@ -1,6 +1,4 @@
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import Link from "next/link";
-import Image from "next/image";
+
 import { AuthDialog } from "@/components/auth/auth-dialog";
 
 export function Hero() {
@@ -16,18 +14,11 @@ export function Hero() {
             rel="noopener noreferrer"
             className="inline-block transition-transform duration-300 hover:-translate-y-1"
           >
-            <Image 
-              src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=982199&theme=light&t=1750633039421" 
-              alt="ResumeLM - Open Source AI Resume Builder for Tech Jobs | Product Hunt" 
-              width={250} 
-              height={54} 
-            />
           </a>
         </div>
         
         {/* Tagline with simplified gradient text */}
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
-          <span className="block">Open source</span>
           <span className="block text-indigo-600">AI Resume Builder</span>
           <span className="block">that lands you tech jobs</span>
         </h1>
@@ -50,15 +41,7 @@ export function Hero() {
               </svg>
             </button>
           </AuthDialog>
-          <Link 
-            href="https://github.com/olyaiy/resume-lm" 
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 rounded-lg bg-white/40 border border-gray-200 font-medium transition-all duration-300 hover:-translate-y-1"
-            aria-label="View source code on GitHub"
-          >
-            Open Source on Github
-          </Link>
+         
         </div>
         
         {/* Feature badges with simplified styling */}
@@ -74,39 +57,9 @@ export function Hero() {
           <div className="flex items-center p-4 rounded-xl bg-white border border-gray-200 shadow-sm transition-all duration-300 hover:-translate-y-1">
             {/* Stats highlight with simplified styling */}
             <div className="flex-shrink-0 mr-5">
-              <div className="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-50 border border-indigo-100">
+              {/* <div className="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-50 border border-indigo-100">
                 <span className="text-2xl font-bold text-indigo-600">500+</span>
-              </div>
-            </div>
-            
-            {/* Text content with testimonial */}
-            <div className="flex-1">
-              <h3 className="font-semibold text-base">Join our growing community</h3>
-              <p className="text-sm text-muted-foreground">Trusted by over 500 tech professionals</p>
-              
-              <p className="text-xs italic mt-1 text-indigo-600">&ldquo;Landed 3 interviews in my first week using ResumeLM&rdquo; — Sarah K.</p>
-              
-              {/* Shadcn Avatar stack */}
-              <div className="flex items-center mt-3">
-                <div className="flex -space-x-2 mr-3">
-                  <Avatar className="h-7 w-7 border-2 border-background">
-                    <AvatarFallback className="bg-indigo-500 text-white text-xs">JD</AvatarFallback>
-                  </Avatar>
-                  <Avatar className="h-7 w-7 border-2 border-background">
-                    <AvatarFallback className="bg-pink-500 text-white text-xs">SR</AvatarFallback>
-                  </Avatar>
-                  <Avatar className="h-7 w-7 border-2 border-background">
-                    <AvatarFallback className="bg-teal-500 text-white text-xs">KL</AvatarFallback>
-                  </Avatar>
-                  <Avatar className="h-7 w-7 border-2 border-background">
-                    <AvatarFallback className="bg-amber-500 text-white text-xs">MP</AvatarFallback>
-                  </Avatar>
-                  <Avatar className="h-7 w-7 border-2 border-background">
-                    <AvatarFallback className="bg-white text-xs text-indigo-600 font-medium">496+</AvatarFallback>
-                  </Avatar>
-                </div>
-                <span className="text-xs text-muted-foreground">Active this month</span>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

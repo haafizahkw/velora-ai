@@ -72,6 +72,7 @@ export interface Resume {
   user_id: string;
   job_id?: string | null;
   name: string;
+  target_company: string;
   target_role: string;
   is_base_resume: boolean;
   first_name: string;
@@ -102,6 +103,7 @@ export interface ResumeSummary {
   user_id: string;
   job_id?: string | null;
   name: string;
+  target_company: string;
   target_role: string;
   is_base_resume: boolean;
   created_at: string;

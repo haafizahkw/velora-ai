@@ -18,12 +18,12 @@ import { AuthDialogProvider } from "@/components/auth/auth-dialog-provider";
 // import { WaitlistSection } from "@/components/waitlist/waitlist-section";
 
 export const metadata: Metadata = {
-  title: "Login | Velora AI - AI-Powered Resume Builder",
-  description: "Create tailored, ATS-optimized resumes powered by AI. Velora AI helps you land your dream tech job with personalized resume optimization.",
+  title: "Login | ResumeLM - AI-Powered Resume Builder",
+  description: "Create tailored, ATS-optimized resumes powered by AI. ResumeLM helps you land your dream tech job with personalized resume optimization.",
   keywords: ["resume builder", "AI resume", "ATS optimization", "tech jobs", "career tools", "job application"],
-  authors: [{ name: "Velora AI" }],
+  authors: [{ name: "ResumeLM" }],
   openGraph: {
-    title: "Velora AI - AI-Powered Resume Builder",
+    title: "velora - AI-Powered Resume Builder",
     description: "Create tailored, ATS-optimized resumes powered by AI. Land your dream tech job with personalized resume optimization.",
     url: "https://resumelm.com//",
     siteName: "ResumeLM",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         url: "/og.webp",
         width: 1200,
         height: 630,
-        alt: "ResumeLM - AI Resume Builder",
+        alt: "velora - AI Resume Builder",
       },
     ],
     locale: "en_US",
@@ -60,6 +60,7 @@ export const metadata: Metadata = {
   //   google: "google-site-verification-code", // Replace with actual verification code
   // },
 };
+
 
 export default async function LoginPage({
   searchParams,

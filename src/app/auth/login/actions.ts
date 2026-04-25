@@ -165,6 +165,7 @@ export async function logout() {
   redirect('/');
 } 
 
+
 // Password Reset
 export async function resetPasswordForEmail(formData: FormData): Promise<AuthResult> {
   const supabase = await createClient();

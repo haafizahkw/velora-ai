@@ -50,8 +50,10 @@ export function ResumeList({
             {/* Resume Header */}
             <div className="border-b border-gray-200/70 pb-1 mb-1">
               <div className="text-[12px] font-medium text-gray-800">
-                {type === 'base' ? resume.target_role : resume.name}
-              </div>
+              {type === 'base' 
+      ? (resume.target_company  ) 
+      : resume.name
+    }              </div>
               <div className="text-[10px] text-muted-foreground truncate mb-1 flex items-center gap-0.5">
                 <span className={`text-${accentColor.text} font-bold`}>
                   {type === 'base' ? 'Base Resume' : 'Tailored Resume'}

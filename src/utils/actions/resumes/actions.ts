@@ -203,6 +203,7 @@ export async function createBaseResume(
     website?: string;
     linkedin_url?: string;
     github_url?: string;
+    targetCompany: string,
     work_experience: WorkExperience[];
     education: Education[];
     skills: Skill[];
@@ -325,6 +326,7 @@ export async function createTailoredResume(
   baseResume: Resume,
   jobId: string | null,
   jobTitle: string,
+  targetCompany: string,
   companyName: string,
   tailoredContent: z.infer<typeof simplifiedResumeSchema>
 ) {
@@ -463,6 +465,7 @@ export async function generateResumeScore(
 ) {
   
 
+  
   const subscriptionPlan = await getSubscriptionPlan();
   const isPro = subscriptionPlan === 'pro';
   const aiClient = isPro ? initializeAIClient(config, isPro) : initializeAIClient(config);

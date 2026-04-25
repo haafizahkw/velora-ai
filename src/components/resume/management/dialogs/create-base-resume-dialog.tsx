@@ -27,7 +27,7 @@ interface CreateBaseResumeDialogProps {
 
 export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDialogProps) {
   const [open, setOpen] = useState(false);
-  const [targetRole, setTargetRole] = useState('');
+  const [targetCompany, setTargetCompany] = useState('');
   const [isCreating, setIsCreating] = useState(false);
   const [importOption, setImportOption] = useState<'import-profile' | 'scratch' | 'import-resume'>('import-profile');
   const [isTargetRoleInvalid, setIsTargetRoleInvalid] = useState(false);
@@ -102,7 +102,7 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
   };
 
   const handleNext = () => {
-    if (!targetRole.trim()) {
+    if (!targetCompany.trim()) {
       setIsTargetRoleInvalid(true);
       setTimeout(() => setIsTargetRoleInvalid(false), 820);
       toast({
@@ -120,7 +120,7 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
   };
 
   const handleCreate = async () => {
-    if (!targetRole.trim()) {
+    if (!targetCompany.trim()) {
       setIsTargetRoleInvalid(true);
       setTimeout(() => setIsTargetRoleInvalid(false), 820);
       toast({
@@ -140,11 +140,12 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
         }
 
         // Create an empty resume to pass to convertTextToResume
-        const emptyResume: Resume = {
+        const emptyResume = {
           id: '',
           user_id: '',
-          name: targetRole,
-          target_role: targetRole,
+          name: targetCompany,
+          target_role: targetCompany,
+          target_company: targetCompany,
           is_base_resume: true,
           first_name: '',
           last_name: '',
@@ -172,7 +173,7 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
 
 
         try {
-          const convertedResume = await convertTextToResume(resumeText, emptyResume, targetRole, {
+          const convertedResume = await convertTextToResume(resumeText, emptyResume, targetCompany, {
             model: selectedModel || '',
             apiKeys
           });
@@ -188,6 +189,7 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
             website: convertedResume.website,
             linkedin_url: convertedResume.linkedin_url,
             github_url: convertedResume.github_url,
+            targetCompany: targetCompany,
             
             // Content Sections
             work_experience: convertedResume.work_experience || [],
@@ -197,9 +199,9 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
           };
           
           const resume = await createBaseResume(
-            targetRole,
+            targetCompany,
             'import-resume',
-            selectedContent as Resume
+            selectedContent as any
           );
           
           toast({
@@ -244,6 +246,7 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
       }
 
       const selectedContent = {
+        targetCompany: targetCompany,
         work_experience: profile.work_experience.filter((exp, index) => 
           selectedItems.work_experience.includes(getItemId('work_experience', exp, index))
         ),
@@ -260,7 +263,7 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
 
 
       const resume = await createBaseResume(
-        targetRole, 
+        targetCompany, 
         importOption === 'scratch' ? 'fresh' : importOption,
         selectedContent
       );
@@ -316,7 +319,7 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
     }
     setOpen(newOpen);
     if (newOpen) {
-      setTargetRole('');
+      setTargetCompany('');
       setCurrentStep(1);
       setImportOption('import-profile');
       initializeSelectedItems();
@@ -441,20 +444,19 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
           {currentStep === 1 && (
             <div className="space-y-6">
               <div className="text-center space-y-2">
-                <h3 className="text-xl font-semibold text-gray-900">What role are you targeting?</h3>
-                <p className="text-gray-600">This helps us tailor your resume content and format</p>
+                <h3 className="text-xl font-semibold text-gray-900">Enter company name</h3>
               </div>
               
               <div className="space-y-4 max-w-md mx-auto">
                 <div className="space-y-2">
-                  <Label htmlFor="target-role" className="text-sm font-medium text-gray-900">
-                    Target Role <span className="text-red-500">*</span>
+                  <Label htmlFor="target-comapny" className="text-sm font-medium text-gray-900">
+                   Company name  <span className="text-red-500">*</span>
                   </Label>
                   <Input
-                    id="target-role"
-                    placeholder="e.g., Senior Software Engineer, Product Manager, Data Scientist"
-                    value={targetRole}
-                    onChange={(e) => setTargetRole(e.target.value)}
+                    id="target-company"
+                    placeholder="e.g., Google, Kelvium, Microsoft"
+                    value={targetCompany}
+                    onChange={(e) => setTargetCompany(e.target.value)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         e.preventDefault();
@@ -471,11 +473,10 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
                 </div>
                 
                                  <div className="text-xs text-gray-500 space-y-1">
-                   <p>💡 <strong>Tips for better results:</strong></p>
+                   <p>💡 <strong>can include</strong></p>
                    <ul className="list-disc list-inside space-y-0.5 ml-4">
-                     <li>Be specific (e.g., &ldquo;Frontend Developer&rdquo; vs &ldquo;Developer&rdquo;)</li>
-                     <li>Include seniority level if relevant</li>
-                     <li>Match the job posting language when possible</li>
+                     <li>position  </li>
+                     <li>Match the job posting  </li>
                    </ul>
                  </div>
               </div>
@@ -487,7 +488,7 @@ export function CreateBaseResumeDialog({ children, profile }: CreateBaseResumeDi
               {/* Show selected target role */}
               <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
                 <div className="text-sm text-purple-800">
-                  <span className="font-medium">Target Role:</span> {targetRole}
+                  <span className="font-medium">company name:</span> {targetCompany}
                 </div>
               </div>
 
