@@ -15,6 +15,7 @@ export function MiniResumePreview({
   name,
   type,
   createdAt,
+  target_role,
   className
 }: MiniResumePreviewProps) {
 
@@ -56,7 +57,7 @@ export function MiniResumePreview({
         {/* Header Section */}
         <div className="text-center mb-3 pb-2 border-b border-gray-200">
           <h3 className="font-semibold text-gray-900 mb-1 line-clamp-2">
-            {name}
+            {target_role || name}
           </h3>
           <div className={cn(
             "inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium",

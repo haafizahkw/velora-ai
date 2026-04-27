@@ -348,6 +348,8 @@ export async function createTailoredResume(
     user_id: user.id,
     job_id: jobId,
     is_base_resume: false,
+    name: jobTitle,                          
+  target_role: jobTitle,
     first_name: baseResume.first_name,
     last_name: baseResume.last_name,
     email: baseResume.email,
@@ -360,7 +362,6 @@ export async function createTailoredResume(
     section_configs: baseResume.section_configs,
     section_order: baseResume.section_order,
     resume_title: `${jobTitle} at ${companyName}`,
-    name: `${jobTitle} at ${companyName}`,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   };

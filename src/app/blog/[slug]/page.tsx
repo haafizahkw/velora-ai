@@ -21,16 +21,16 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = getPostBySlug(slug);
   if (!post) return {};
   
-  const url = `https://resumelm.com/blog/${slug}`;
+  const url = `https://Velora AI.com/blog/${slug}`;
   const publishedTime = new Date(post.frontMatter.date).toISOString();
   
   return {
     title: post.frontMatter.title,
     description: post.frontMatter.description,
     keywords: ['resume builder', 'tech jobs', 'Vancouver tech', 'career advice', 'AI resume', 'job search'],
-    authors: [{ name: 'ResumeLM Team' }],
-    creator: 'ResumeLM',
-    publisher: 'ResumeLM',
+    authors: [{ name: 'Velora AI Team' }],
+    creator: 'Velora AI',
+    publisher: 'Velora AI',
     category: 'Career Advice',
     alternates: {
       canonical: url,

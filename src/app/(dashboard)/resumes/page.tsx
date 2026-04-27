@@ -92,7 +92,11 @@ export default async function ResumesPage({
               {paginatedResumes.map((resume) => (
                 <Link href={`/resumes/${resume.id}`} key={resume.id}>
                   <MiniResumePreview
-                    name={resume.name}
+                   name={
+  resume.name?.includes("[object Object]")
+    ? `${resume.target_role || "Role"} at ${resume.target_company || "Company"}`
+    : resume.name
+}
                     type={resume.is_base_resume ? 'base' : 'tailored'}
                     target_role={resume.target_role}
                     updatedAt={resume.updated_at}
